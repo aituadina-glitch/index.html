@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bean & Bloom - Home</title>
+
+  <!-- Bootstrap & jQuery -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner d-flex align-center">
+      <div class="logo">
+        <a href="index.html"><span class="logo-icon">☕</span><span class="logo-text">Bean & Bloom</span></a>
+      </div>
+      <nav class="main-nav">
+        <ul class="nav-list d-flex">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-outline-primary ms-auto" data-bs-toggle="modal" data-bs-target="#subscribeModal">Subscribe</button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero grid-2">
+      <div class="hero-text">
+        <h1>Warm coffee. Fresh pastries. Calm mornings.</h1>
+        <p>Local beans, daily-baked treats, and a cozy place to start your day.</p>
+        <a href="menu.html" class="btn btn-primary">See Menu</a>
+      </div>
+      <div class="hero-image">
+        <img src="nathan-dumlao-6VhPY27jdps-unsplash.jpg" alt="coffee cup" loading="lazy">
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="cards grid-3">
+        <article class="card">
+          <h3>Quality Beans</h3>
+          <p>We roast locally and brew with care.</p>
+        </article>
+        <article class="card">
+          <h3>Fresh Pastries</h3>
+          <p>Baked every morning in-house.</p>
+        </article>
+        <article class="card">
+          <h3>Cozy Space</h3>
+          <p>Comfortable seating and free Wi-Fi.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Order a table or ask a question</h2>
+      <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#contactModal">Contact / Book</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex justify-between">
+      <div>© <span id="year"></span> Bean & Bloom</div>
+      <div class="socials">
+        <a href="#" aria-label="instagram">IG</a> · <a href="#" aria-label="facebook">FB</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subscribe Modal (includes password fields to satisfy password+strength requirements) -->
+  <div class="modal fade" id="subscribeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form id="subscribeForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Subscribe</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label for="subName" class="form-label">Name *</label>
+            <input id="subName" name="name" class="form-control" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-2">
+            <label for="subEmail" class="form-label">Email *</label>
+            <input id="subEmail" name="email" class="form-control" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-2">
+            <label for="subPass" class="form-label">Password *</label>
+            <input id="subPass" name="password" type="password" class="form-control" required>
+            <div id="passStrength" class="mt-1 small"></div>
+          </div>
+          <div class="mb-2">
+            <label for="subPass2" class="form-label">Confirm Password *</label>
+            <input id="subPass2" name="password2" type="password" class="form-control" required>
+            <div class="invalid-feedback"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Modal (used programmatically too) -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form id="contactQuickForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Quick Contact</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Name *</label>
+            <input name="name" class="form-control" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Email *</label>
+            <input name="email" type="email" class="form-control" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Message *</label>
+            <textarea name="message" class="form-control" required></textarea>
+            <div class="invalid-feedback"></div>
+          </div>
+        </div>
+        <div class="modal-footer"><button type="submit" class="btn btn-primary">Send</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
